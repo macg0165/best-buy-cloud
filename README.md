@@ -2,7 +2,7 @@
 
 A cloud-native, microservices-based Best Buy e-commerce prototype deployed to **Azure Kubernetes Service (AKS)** with asynchronous order messaging (**Azure Service Bus**), managed NoSQL persistence (**Azure Cosmos DB for MongoDB**), automated **GitHub Actions CI/CD** pipelines for every service, and cloud business analytics.
 
-> **Manager Pitch Video (YouTube):** `[TODO: Paste your YouTube link here (<= 15 minutes)]`
+> **Manager Pitch Video (YouTube):** `[Link](https://youtu.be/uHMXOjemEL0?si=y6EiGd6R2MEzzmv-)`
 
 ---
 
