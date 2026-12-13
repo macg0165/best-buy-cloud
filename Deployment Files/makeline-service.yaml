@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: makeline-service
+  labels:
+    app: makeline-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: makeline-service
+  template:
+    metadata:
+      labels:
+        app: makeline-service
+    spec:
+      containers:
+        - name: makeline-service
+          image: macg0165/makeline-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3001
+          env:
+            - name: GIN_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: GIN_MODE
+            - name: USE_WORKLOAD_IDENTITY_AUTH
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: USE_WORKLOAD_IDENTITY_AUTH
+            - name: ORDER_QUEUE_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_QUEUE_URI
+            - name: ORDER_QUEUE_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_QUEUE_NAME
+            - name: ORDER_QUEUE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: ORDER_QUEUE_USERNAME
+            - name: ORDER_QUEUE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: ORDER_QUEUE_PASSWORD
+            - name: ORDER_DB_API
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_DB_API
+            - name: ORDER_DB_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_DB_URI
+            - name: ORDER_DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_DB_NAME
+            - name: ORDER_DB_COLLECTION_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: store-config
+                  key: ORDER_DB_COLLECTION_NAME
+            - name: ORDER_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: ORDER_DB_USERNAME
+            - name: ORDER_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: store-secrets
+                  key: ORDER_DB_PASSWORD
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: makeline-service
+spec:
+  type: ClusterIP
+  selector:
+    app: makeline-service
+  ports:
+    - protocol: TCP
+      port: 3001
+      targetPort: 3001

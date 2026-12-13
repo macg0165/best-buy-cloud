@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: store-config
+data:
+  # Azure Service Bus (AMQP 1.0 over TLS)
+  ORDER_QUEUE_HOSTNAME: "bestbuy.servicebus.windows.net"
+  ORDER_QUEUE_URI: "amqps://bestbuy.servicebus.windows.net"
+  ORDER_QUEUE_PORT: "5671"
+  ORDER_QUEUE_TRANSPORT: "tls"
+  ORDER_QUEUE_NAME: "orders"
+  ORDER_QUEUE_RECONNECT_LIMIT: "3"
+  USE_WORKLOAD_IDENTITY_AUTH: "false"
+
+  # Azure Cosmos DB for MongoDB API
+  ORDER_DB_API: "mongodb"
+  ORDER_DB_URI: "mongodb://best-buy-cosmosdb.mongo.cosmos.azure.com:10255/?retryWrites=false"
+  ORDER_DB_NAME: "orderdb"
+  ORDER_DB_COLLECTION_NAME: "orders"
+
+  # Runtime settings
+  GIN_MODE: "release"
+  FASTIFY_ADDRESS: "0.0.0.0"
